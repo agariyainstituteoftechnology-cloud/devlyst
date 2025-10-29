@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Devlyst — Code Smarte</title>
+  <!-- Linking external CSS -->
+  <link rel="stylesheet" href="code-editor.css" />
+</head>
+<body>
+  <!-- HEADER SECTION -->
+  <header class="head">
+    <div class="flex item-center">
+      <!-- Logo image -->
+      <img src="./imgs/logo.png" class="tool-name h-logo" alt="logo">
+      <!-- Tool name text -->
+      <h1 class="tool-name">Devlyst</h1>
+      <!-- Download button -->
+      <img src="./imgs/download.png" alt="downloadBtn" class="downloadBtn">
+      <!-- 📁 FILENAME POPUP -->
+      <div class="popup" id="filenamePopup" aria-hidden="true">
+       <div class="popup-inner filename-box">
+        <button class="popup-close" id="closeFilenamePopup">✕</button>
+     
+    <!-- 👇 Heading removed -->
+    <input type="text" id="filenameInput" placeholder="Enter your file name">
+    <p id="filenameError" class="filename-error"></p>
+    
+    <div class="popup-actions">
+      <button id="filenameSaveBtn">Download</button>
+      <button id="filenameCancelBtn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+    </div>
+  </header>
+
+  <main>
+    <!-- POPUP SECTION FOR URL / LOCAL FILE -->
+  <div class="popup" id="filePopup" aria-hidden="true">
+    <div class="popup-inner">
+      <!-- Close popup button -->
+      <button class="popup-close" id="popupClose" title="Close">✕</button>
+      <h3 id="popupTitle">Open file</h3>
+
+      <!-- URL input label -->
+      <label>Add external file URLs</label>
+      <!-- Container to list added URLs -->
+      <div class="url-list" id="urlList"></div>
+
+      <!-- Row to input URL + add button -->
+      <div class="url-input-row">
+        <input type="text" id="fileURL" placeholder="https://example.com/style.css">
+        <p id="urlError" style="color: #ff6b6b; font-size: 13px; margin-top: 4px; display: none;"></p>
+        <button id="addURL">+</button>
+      </div>
+
+      <div class="or">— or —</div>
+
+      <!-- Local file input -->
+      <label>Choose local file</label>
+      <input type="file" id="localFile" />
+
+      <!-- Popup action buttons -->
+      <div class="popup-actions">
+        <button id="openBtn">Open</button>
+        <button id="cancelBtn">Cancel</button>
+      </div>
+
+      <!-- Note about supported file types -->
+      <p class="note" id="popupNote">
+        Supported file types: <strong>.html, .css, .js, .json</strong>. External files may not load due to CORS restrictions.
+      </p>
+    </div>
+  </div>
+    <section>
+      <div class="editors">
+        <!-- HTML editor box -->
+        <div class="code-editor html-editor">
+          <div class="head-editor flex item-center">
+            <div class="left-head flex item-center">
+              <!-- HTML logo inside editor -->
+              <img src="./imgs/html.png" class="head-logo h-l1" alt="html">
+              <span>HTML</span>
+            </div>
+            <!-- File icon to open HTML files -->
+            <img src="./imgs/folder.png" class="file-icon" title="Open file (HTML)" data-type="html">
+          </div>
+          <!-- Textarea for HTML code input -->
+          <textarea class="html-input" spellcheck="false">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Demo&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+
+  &lt;/body&gt;
+&lt;/html&gt;</textarea>
+        </div>
+
+        <!-- CSS editor box -->
+        <div class="code-editor css-editor">
+          <div class="head-editor flex item-center">
+            <div class="left-head flex item-center">
+              <!-- CSS logo -->
+              <img src="./imgs/css.png" class="head-logo" alt="css">
+              <span>CSS</span>
+            </div>
+            <!-- File icon for CSS -->
+            <img src="./imgs/folder.png" class="file-icon" title="Open file (CSS)" data-type="css">
+          </div>
+          <!-- Textarea for CSS input -->
+          <textarea class="css-input" spellcheck="false"></textarea>
+        </div>
+
+        <!-- JS editor box -->
+        <div class="code-editor js-editor">
+          <div class="head-editor flex item-center">
+            <div class="left-head flex item-center">
+              <!-- JS logo -->
+              <img src="./imgs/js.png" class="head-logo h-l2" alt="js">
+              <span>JS</span>
+            </div>
+            <!-- File icon for JS -->
+            <img src="./imgs/folder.png" class="file-icon" title="Open file (JS)" data-type="js">
+          </div>
+          <!-- Textarea for JS input -->
+          <textarea class="js-input" spellcheck="false"></textarea>
+        </div>
+      </div>
+    </section>
+      
+
+    <!-- OUTPUT SECTION -->
+    <section>
+      <div class="output-section">
+        <div class="output-header flex item-center">
+          <div>
+            <h2>OUTPUT</h2>
+          </div>
+          <div>
+             <!-- Save button -->
+             <img src="./imgs/save.png" alt="save" class="save">
+             <!-- Toggle fullscreen button -->
+             <img src="./imgs/fullscreen.png" alt="toggle" class="toggleOutput" title="Toggle">
+          </div>
+        </div>
+        <!-- iframe to show output -->
+        <iframe class="output"></iframe>
+      </div>
+    </section>
+  </main>
+
+   <!-- Add jQuery first -->
+   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- Linking JS file -->
+  <script src="code-editor.js"></script>
+</body>
+</html>

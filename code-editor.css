@@ -1,0 +1,515 @@
+/*-----GLOBAL CSS START-----*/
+/* Sab elements ke liye basic reset & styling */
+* {
+    box-sizing: border-box; /* Padding + border include karne ke liye */
+    margin: 0%; /* Default margin remove */
+    padding: 0%; /* Default padding remove */
+    color: #ffffff; /* Default text color white */
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; /* Font stack */
+}
+
+/* Body ki height & width set */
+body {
+    height: 100vh;
+    width: 100%;
+}
+
+/* Flex helpers */
+.flex {
+   display: flex;/* Flex container banane ke liye */
+} 
+.item-center { 
+  align-items: center; /* Vertical center */
+} 
+.justify-content { 
+  justify-content: center;/* Horizontal center */
+} 
+
+/* Width utilities */
+.w-full { 
+  width: 100%; 
+}
+.w-20 {
+   width: 20%; 
+}
+
+/*-----HEADER-----*/
+/* Header ka background & shadow */
+.head{
+    padding: 0 15px;
+    background-color: #0b0e10;
+    box-shadow:2px -4px 8px #313740; /* Thoda 3D look ke liye */
+}
+.head h1{
+  font-size: 28px;
+}
+/* Tool name text styling */
+.tool-name{
+    padding: 10px 0;
+    font-style: italic;
+    font-family: cursive;
+}
+
+/* Header logo size & spacing */
+.h-logo{
+    width: 55px;
+    margin-right: 5px;
+}
+
+/* Download button header mai right side */
+.downloadBtn{
+    height: 40px;
+    box-shadow: 2px 2px 4px #0b0e10;
+    padding: 8px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    margin-left: auto; /* Position fix right */ 
+}
+/* ===========================
+   🔮 FILENAME POPUP STYLING
+=========================== */
+.filename-box {
+  width: 90%;
+  max-width: 200px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(17, 20, 22, 0.4);
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.15);
+  padding: 30px 20px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#filenameInput {
+  width: 90%;
+  padding: 10px 14px;
+  margin: 10px 0 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e8f4ff;
+  font-size: 15px;
+  outline: none;
+  text-align: center;
+  transition: box-shadow 0.2s ease, border 0.2s ease, background 0.3s ease;
+}
+
+#filenameInput::placeholder {
+  color: rgba(200, 220, 255, 0.4);
+  font-style: italic;
+}
+
+#filenameInput:focus {
+  box-shadow: 0 0 12px #313740;
+  border-color: #313740;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.filename-error {
+  color: #ff6b6b;
+  font-size: 13px;
+  margin-bottom: 12px;
+  min-height: 18px;
+}
+
+#filenameSaveBtn, #filenameCancelBtn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.25s ease;
+  margin: 0 6px;
+}
+
+#filenameSaveBtn {
+  background: #467c7c;
+}
+
+#filenameSaveBtn:hover {
+  transform: translateY(-1px);
+}
+
+#filenameCancelBtn {
+  background: #313740;
+  color: #fff;
+}
+
+#filenameCancelBtn:hover {
+  background: rgba(65, 72, 82, 0.9);
+  transform: translateY(-1px);
+}
+
+/*------CODE EDITOR-----*/
+/* Editor container */
+.editors{
+    padding-bottom: 15px;
+    display: flex;
+    flex-wrap: wrap; /* Mobile/resize friendly */
+    background-color: #0b0e10;
+    justify-content: space-evenly;
+}
+
+/* Har editor box (HTML/CSS/JS) */
+.code-editor{
+    width: calc(33.33% - 10px); /* 3 editors ek row me */
+    height: 400px;
+    box-shadow:2px 2px 4px #313740;
+    border: 2px solid rgba(255, 255, 255, 0.105);
+    overflow: auto; /* Scroll agar content exceed kare */
+}
+
+/* Editor header (logo + label) */
+.head-editor{
+    height: 50px;
+    box-shadow:1px 1px 1px #313740;
+    justify-content: space-between;
+}
+.head-logo {
+    width: 25px;
+    margin-left: 10px;
+      }
+.h-l1 {
+    width: 20px; /* HTML logo thoda chota */
+} 
+.h-l2 {
+     width: 22px; /* JS logo thoda chota */
+}
+.left-head {
+    gap: 5px; /* Logo aur text ke beech gap */
+}
+
+/* Textarea styling */
+.code-editor textarea{
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+    border: none;
+    outline: none;
+    padding: 20px;
+    resize: none; /* Resize disable */
+    font-size: 18px;
+}
+
+/* Output section */
+.output-section{
+    width: 100%;
+    height: auto;
+    box-shadow: 0 -16px 16px -14px #313740;
+}
+.output-header{
+    background-color:  #0b0e10;
+    justify-content:space-between ;
+}
+.output-header h2{
+    padding: 12px;
+    font-size: 26px;
+    font-style: oblique;
+}
+.output-header img{
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #ffffff;
+}
+/* Save button right side */
+.output-header .save{ 
+    margin-right: auto; 
+}
+ 
+/* Hover smooth effect for icons */
+.output-header img {
+    transition: all 0.5s ease;
+}
+.output-header img:hover {
+    transform: scale(1.1);
+    cursor: pointer;
+}
+
+/* Iframe output styling */
+.output{
+    color: #050008;
+    width: 100%;
+    border: none;
+    background-color: #ffffff;
+}
+
+/* File icon chhota */
+.file-icon{
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  opacity: 0.95;
+  filter: invert(1);
+}
+.file-icon:hover{ transform: scale(1.1); }
+
+/* Popup window basic styling */
+.popup{
+  position: fixed;
+  inset: 0;
+  display: none; /* JS toggle se show/hide */
+  align-items: center;
+  justify-content: center;
+  background: rgba(2,6,10,0.6); /* Dark overlay */
+  z-index: 9999;
+}
+.popup[aria-hidden="false"]{ 
+  display: flex; /* Show jab aria-hidden=false */
+} 
+.popup-inner{
+  width: 90%;
+  max-width: 650px;
+  background: #0a070c;
+  color: #fff;
+  padding: 18px;
+  border-radius: 10px;
+  box-shadow: 0 8px 10px #313740;
+  position: relative;
+}
+/* Close button */
+.popup-close{
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Input fields inside popup */
+.popup input[type="text"], .popup input[type="file"]{
+  width: 100%;
+  padding: 8px;
+  margin-top: 8px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  border: none;
+  background: rgba(255,255,255,0.04);
+  color: #fff;
+}
+.or{
+   text-align: center; 
+   margin: 6px 0; 
+   opacity: 0.6; 
+}
+/* Popup buttons */
+.popup-actions {
+   display: flex;
+   gap: 10px;
+   justify-content: flex-end;
+}
+.popup-actions button {
+   padding: 8px 12px;
+   border-radius: 6px;
+   border: none;
+   cursor: pointer;
+}
+#openBtn {
+   background: #467c7c;
+   color: #fff;
+}
+#cancelBtn {
+   background: #313740;
+   color: #fff;
+}
+
+/* Multi-URL input row */
+.url-input-row {
+   display: flex;
+   gap: 8px;
+   margin-top: 10px;
+   align-items: center;
+}
+#fileURL {
+   flex: 1;
+   padding: 10px 12px;
+   border-radius: 8px;
+   border: 1px solid rgba(255, 255, 255, 0.04);
+   background: rgba(255, 255, 255, 0.03);
+   color: #e6eef6;
+   font-size: 14px;
+   outline: none;
+   transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+#fileURL:focus {
+   box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
+   border-color: rgba(37, 99, 235, 0.25);
+}
+
+/* Add URL button styling */
+#addURL {
+   width: 44px;
+   height: 44px;
+   border-radius: 8px;
+   border: none;
+   background: #313740;
+   color: #fff;
+   font-size: 20px;
+   cursor: pointer;
+   display: inline-grid;
+   place-items: center;
+   box-shadow: 0 6px 18px rgba(37, 99, 235, 0.12);
+   transition: transform 0.12s ease, opacity 0.12s ease;
+}
+#addURL:active {
+  transform: scale(0.98);
+}
+#addURL[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* URL list container */
+.url-list {
+    margin-top: 12px;
+    max-height: 140px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+    border-radius: 8px;
+    background: linear-gradient( 180deg,rgba(255, 255, 255, 0.02),rgba(255, 255, 255, 0.01));
+    border: 1px solid rgba(255, 255, 255, 0.02);
+}
+/* Each URL item */
+.url-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.03);
+    transition: transform 0.12s ease, background 0.12s ease;
+    font-size: 13px;
+    color: #cfe6ff;
+  }
+.url-item:hover {
+    transform: translateY(-2px);
+    background: rgba(37, 99, 235, 0.06);
+}
+.url-item span {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: calc(100% - 64px);
+} /* URL text truncate */
+.url-item button {
+    background-color: #313740;
+    color: #fff;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+.url-item button:hover {
+    transform: scale(1.05);
+}
+.urlError{
+    color: #ff6b6b;
+    font-size: 13px;
+    margin-top: 4px;
+    display: none;
+}
+
+/* Scrollbar styling for popup */
+.url-list::-webkit-scrollbar{
+   width: 8px;
+}
+.url-list::-webkit-scrollbar-track{
+   background: transparent; 
+   border-radius: 6px; 
+}
+.url-list::-webkit-scrollbar-thumb{
+   background: linear-gradient(180deg,#313740, #0b0e10 ); 
+   border-radius: 6px; 
+  }
+/* Toggle icon in output header */
+.toggleOutput {
+  width: 24px;
+  height: 24px;
+  margin-left: auto; /* Right side align */
+  margin-right: 10px;
+  cursor: pointer;
+  filter: invert(1);
+  transition: transform 0.3s ease; /* Smooth hover effect */
+}
+.toggleOutput:hover {
+  transform: scale(1.1); /* Thoda bada on hover */
+}
+
+/* Fullscreen output mode */
+.output-section.fullscreen {
+  position: fixed; /* Screen cover karne ke liye */
+  top: 0;
+  left: 0;
+  width: 100vw; /* Full width */
+  height: 100vh; /* Full height */
+  z-index: 999; /* Sabke upar */
+  background-color: #0b0e10; /* Dark background */
+  box-shadow: none;
+  display: flex;
+  flex-direction: column; /* Column layout */
+}
+.output-section.fullscreen .output-header {
+  box-shadow: none; /* Remove inner shadow */
+  border-bottom: 1px solid #313740; /* Thodi separation */
+}
+.output-section.fullscreen iframe.output {
+  flex: 1; /* Fill remaining space */
+  height: 100%;
+  width: 100%;
+  border: none; /* No border */
+}
+
+/* 🔥 UNIVERSAL DARK THEME SCROLLBAR 🔥 */
+/* Works on body, editors, textarea, and output iframe */
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin; /* Thoda narrow */
+  scrollbar-color: #313740 #0b0e10; /* thumb | track colors */
+}
+
+/* Chrome, Edge, Safari (WebKit) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0e10;  /* Track same as page bg */
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background:#313740 ; /* Thumb color */
+  border-radius: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.05); /* Thoda highlight */
+  transition: all 0.3s ease; /* Smooth hover */
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0b0e10; /* Darker on hover */
+}
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* Ensure scroll works in body, editors, textarea, and output */
+body, textarea, .code-editor, .output-section {
+  overflow: auto;
+}
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .code-editor { width: calc(50% - 10px); height: 350px; }
+}
+@media (max-width: 768px) {
+  .code-editor { width: 100%; height: 300px; }
+  .output-header h2 { font-size: 18px; }
+}
